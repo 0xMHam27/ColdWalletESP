@@ -1,0 +1,103 @@
+/*
+ * home.c — Temporary Home Screen (Phase 3.0, Test Only)
+ *
+ * Simple screen to verify navigation flow after PIN Success.
+ * NOT the final dashboard.
+ */
+
+#include "home.h"
+#include "btc_logo_pin.h"
+#include "esp_log.h"
+#include <string.h>
+#include <stdio.h>
+
+static const char *TAG = "home";
+
+/* ---- Colors ---- */
+#define COLOR_SCREEN_BG     lv_color_hex(0x0E0E0E)
+#define COLOR_BITCOIN       lv_color_hex(0xF7931A)
+#define COLOR_TEXT           lv_color_hex(0xFFFFFF)
+#define COLOR_TEXT_SECONDARY lv_color_hex(0xA0A0A0)
+#define COLOR_SUCCESS       lv_color_hex(0x22C55E)
+#define COLOR_FOOTER        lv_color_hex(0x808080)
+
+/* ---- Logo ---- */
+#define LOGO_RENDER_W   22
+#define LOGO_RENDER_H   35
+#define RING_SIZE       64
+#define FLEX_ROW_GAP    16
+
+void home_create(void)
+{
+    ESP_LOGI(TAG, "[HOME] Home screen loaded");
+
+    /* --- Screen --- */
+    lv_obj_t *scr = lv_obj_create(NULL);
+    lv_obj_set_size(scr, 800, 480);
+    lv_obj_set_style_bg_color(scr, COLOR_SCREEN_BG, 0);
+    lv_obj_set_style_bg_opa(scr, LV_OPA_COVER, 0);
+    lv_obj_set_style_pad_all(scr, 0, 0);
+    lv_obj_set_style_border_width(scr, 0, 0);
+    lv_obj_clear_flag(scr, LV_OBJ_FLAG_SCROLLABLE);
+
+    /* --- Root: centered flex column --- */
+    lv_obj_t *root = lv_obj_create(scr);
+    lv_obj_set_size(root, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
+    lv_obj_set_style_bg_opa(root, LV_OPA_TRANSP, 0);
+    lv_obj_set_style_border_width(root, 0, 0);
+    lv_obj_set_style_pad_all(root, 0, 0);
+    lv_obj_clear_flag(root, LV_OBJ_FLAG_SCROLLABLE);
+    lv_obj_center(root);
+    lv_obj_set_flex_flow(root, LV_FLEX_FLOW_COLUMN);
+    lv_obj_set_flex_align(root, LV_FLEX_ALIGN_CENTER, LV_FLEX_ALIGN_CENTER, LV_FLEX_ALIGN_CENTER);
+    lv_obj_set_style_pad_row(root, FLEX_ROW_GAP, 0);
+
+    /* --- Ring + Logo --- */
+    lv_obj_t *ring = lv_obj_create(root);
+    lv_obj_set_size(ring, RING_SIZE, RING_SIZE);
+    lv_obj_set_style_bg_opa(ring, LV_OPA_TRANSP, 0);
+    lv_obj_set_style_border_color(ring, COLOR_BITCOIN, 0);
+    lv_obj_set_style_border_width(ring, 2, 0);
+    lv_obj_set_style_radius(ring, LV_RADIUS_CIRCLE, 0);
+    lv_obj_set_style_pad_all(ring, 0, 0);
+    lv_obj_clear_flag(ring, LV_OBJ_FLAG_SCROLLABLE);
+
+    lv_obj_t *logo = lv_img_create(ring);
+    lv_img_set_src(logo, &btc_logo_pin);
+    lv_obj_set_pos(logo,
+                   (RING_SIZE - LOGO_RENDER_W) / 2,
+                   (RING_SIZE - LOGO_RENDER_H) / 2);
+
+    /* --- Title: "Welcome Home" --- */
+    lv_obj_t *title = lv_label_create(root);
+    lv_label_set_text(title, "Welcome Home");
+    lv_obj_set_style_text_color(title, COLOR_TEXT, 0);
+    lv_obj_set_style_text_font(title, &lv_font_montserrat_28, 0);
+    lv_obj_set_style_text_align(title, LV_TEXT_ALIGN_CENTER, 0);
+
+    /* --- Subtitle: "Cold Wallet Ready" --- */
+    lv_obj_t *sub = lv_label_create(root);
+    lv_label_set_text(sub, "Cold Wallet Ready");
+    lv_obj_set_style_text_color(sub, COLOR_TEXT_SECONDARY, 0);
+    lv_obj_set_style_text_font(sub, &lv_font_montserrat_16, 0);
+    lv_obj_set_style_text_align(sub, LV_TEXT_ALIGN_CENTER, 0);
+
+    /* --- Status: "System Initialized" --- */
+    lv_obj_t *status = lv_label_create(root);
+    lv_label_set_text(status, "System Initialized");
+    lv_obj_set_style_text_color(status, COLOR_SUCCESS, 0);
+    lv_obj_set_style_text_font(status, &lv_font_montserrat_16, 0);
+    lv_obj_set_style_text_align(status, LV_TEXT_ALIGN_CENTER, 0);
+
+    /* --- Footer --- */
+    lv_obj_t *footer = lv_label_create(scr);
+    lv_label_set_text(footer, "Phase 3.0 Test Screen");
+    lv_obj_set_style_text_color(footer, COLOR_FOOTER, 0);
+    lv_obj_set_style_text_font(footer, &lv_font_montserrat_14, 0);
+    lv_obj_set_style_text_align(footer, LV_TEXT_ALIGN_CENTER, 0);
+    lv_obj_align(footer, LV_ALIGN_BOTTOM_MID, 0, -20);
+
+    lv_scr_load(scr);
+
+    ESP_LOGI(TAG, "[HOME] UI initialized");
+}

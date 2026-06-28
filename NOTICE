@@ -1,0 +1,205 @@
+ColdWalletESP
+Copyright 2025-2026 ColdWalletESP Contributors
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+
+========================================================================
+Third-Party Software Notices
+========================================================================
+
+This product includes software developed by third parties. The following
+notices apply to those components.
+
+------------------------------------------------------------------------
+Waveshare ESP32-S3-Touch-LCD-4.3 Board Support Package
+------------------------------------------------------------------------
+
+Copyright 2026 Waveshare
+
+Licensed under the Apache License, Version 2.0.
+
+Hardware schematics, mechanical drawings, and product images are
+provided by Waveshare under the same license. Hardware manufacturing
+rights are not covered by this license.
+
+Source: ESP32-S3-Touch-LCD-4.3/
+License: ESP32-S3-Touch-LCD-4.3/LICENSE
+
+------------------------------------------------------------------------
+LVGL Graphics Library (v8.4 — firmware)
+------------------------------------------------------------------------
+
+Copyright (c) 2021 LVGL Kft
+
+Permission is hereby granted, free of charge, to any person obtaining a
+copy of this software and associated documentation files (the "Software"),
+to deal in the Software without restriction, including without limitation
+the rights to use, copy, modify, merge, publish, distribute, sublicense,
+and/or sell copies of the Software, and to permit persons to whom the
+Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included
+in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL
+THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR
+OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
+ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
+OTHER DEALINGS IN THE SOFTWARE.
+
+Source: ESP32-S3-Touch-LCD-4.3/examples/ESP-IDF/08_lvgl_Porting/
+        components/lvgl__lvgl/
+Version: 8.4.0
+
+------------------------------------------------------------------------
+LVGL Graphics Library (v9.2 — simulator)
+------------------------------------------------------------------------
+
+Copyright (c) 2021 LVGL Kft
+
+Permission is hereby granted, free of charge, to any person obtaining a
+copy of this software and associated documentation files (the "Software"),
+to deal in the Software without restriction, including without limitation
+the rights to use, copy, modify, merge, publish, distribute, sublicense,
+and/or sell copies of the Software, and to permit persons to whom the
+Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included
+in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL
+THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR
+OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
+ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
+OTHER DEALINGS IN THE SOFTWARE.
+
+Source: simulator/external/lvgl/ (git submodule)
+Website: https://lvgl.io
+
+------------------------------------------------------------------------
+trezor-crypto (cryptographic primitives)
+------------------------------------------------------------------------
+
+The trezor_crypto component is a subset of the trezor-crypto library
+(Trezor, s.r.o.). Individual files carry the following licenses:
+
+BIP39, HMAC, PBKDF2, memzero, BIP32 (core):
+  Copyright (c) 2013-2014 Tomas Dzetkulic
+  Copyright (c) 2013-2014 Pavol Rusnak
+  License: MIT
+
+SHA-256/SHA-512:
+  Copyright (c) 2000-2001 Aaron D. Gifford
+  Copyright (c) 2013-2014 Pavol Rusnak
+  License: BSD-3-Clause
+
+  Redistribution and use in source and binary forms, with or without
+  modification, are permitted provided that the following conditions
+  are met:
+  1. Redistributions of source code must retain the above copyright
+     notice, this list of conditions and the following disclaimer.
+  2. Redistributions in binary form must reproduce the above copyright
+     notice, this list of conditions and the following disclaimer in the
+     documentation and/or other materials provided with the distribution.
+  3. Neither the name of the copyright holder nor the names of contributors
+     may be used to endorse or promote products derived from this software
+     without specific prior written permission.
+
+NOTE: trezor_bip32.c has been modified from the upstream trezor-crypto
+version to use Espressif's esp_random for random number generation and
+Arm's mbedTLS for secp256k1 elliptic curve operations on the ESP32-S3
+platform.
+
+Source: ESP32-S3-Touch-LCD-4.3/examples/ESP-IDF/08_lvgl_Porting/
+        components/trezor_crypto/
+Upstream: https://github.com/trezor/trezor-crypto
+
+------------------------------------------------------------------------
+Espressif Systems — ESP LCD Touch and GT911 Driver
+------------------------------------------------------------------------
+
+Copyright 2021-2024 Espressif Systems (Shanghai) CO LTD
+
+Licensed under the Apache License, Version 2.0.
+
+Components:
+  - esp_lcd_touch v1.1.2 (generic touch interface)
+  - esp_lcd_touch_gt911 v1.1.1 (GT911 capacitive touch driver)
+
+Source: ESP32-S3-Touch-LCD-4.3/examples/ESP-IDF/08_lvgl_Porting/
+        components/espressif__esp_lcd_touch/
+        components/espressif__esp_lcd_touch_gt911/
+
+------------------------------------------------------------------------
+Espressif Systems — LVGL Porting Layer
+------------------------------------------------------------------------
+
+Copyright 2023-2024 Espressif Systems (Shanghai) CO LTD
+
+Licensed under the Apache License, Version 2.0.
+
+Files: main/lvgl_port.c, main/lvgl_port.h
+
+------------------------------------------------------------------------
+Espressif Systems — Board Initialization Code
+------------------------------------------------------------------------
+
+Copyright 2022-2024 Espressif Systems (Shanghai) CO LTD
+
+Licensed under CC0-1.0 (Creative Commons Zero v1.0 Universal).
+To the extent possible under law, the author(s) have dedicated all
+copyright and related and neighboring rights to this software to the
+public domain worldwide.
+
+Files: main/main.c, main/waveshare_rgb_lcd_port.c
+
+------------------------------------------------------------------------
+SDL2 (Simple DirectMedia Layer)
+------------------------------------------------------------------------
+
+SDL2 is used as a runtime dependency for the desktop simulator only.
+It is not vendored in this repository and must be installed separately.
+
+Copyright (C) 1997-2024 Sam Lantinga <slouken@libsdl.org>
+
+Licensed under the zlib License.
+
+This software is provided 'as-is', without any express or implied
+warranty. In no event will the authors be held liable for any damages
+arising from the use of this software.
+
+Source: System package (not included in this repository)
+Website: https://www.libsdl.org/
+
+------------------------------------------------------------------------
+Arm mbedTLS
+------------------------------------------------------------------------
+
+mbedTLS is used as an ESP-IDF component for elliptic curve operations
+(secp256k1) in the BIP32 key derivation implementation. It is not
+vendored in this repository.
+
+Copyright The Mbed TLS Contributors
+
+Licensed under the Apache License, Version 2.0.
+
+Source: ESP-IDF managed component (not included in this repository)
+Website: https://www.trustedfirmware.org/projects/mbed-tls/
+
+========================================================================
+End of Third-Party Software Notices
+========================================================================

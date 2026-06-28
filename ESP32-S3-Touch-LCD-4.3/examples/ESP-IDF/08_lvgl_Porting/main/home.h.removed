@@ -1,0 +1,8 @@
+/*
+ * home.h — Temporary Home Screen (Phase 3.0, Test Only)
+ */
+#pragma once
+
+#include "lvgl.h"
+
+void home_create(void);

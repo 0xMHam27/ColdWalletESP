@@ -1,0 +1,12 @@
+/**
+ * @file scr_home.h
+ * Temporary Home Screen — Phase 3.0 (Test Only)
+ */
+#pragma once
+
+#include "lvgl.h"
+
+/**
+ * Create and show the temporary home screen.
+ */
+lv_obj_t* scr_home_create(void);

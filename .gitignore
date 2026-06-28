@@ -1,0 +1,16 @@
+build/
+simulator/build/
+simulator/bin/
+.vscode/
+.idea/
+.cache/
+.agents/
+.codex/
+*.bin
+*.elf
+*.map
+*.o
+*.log
+*.tmp
+sdkconfig.old
+sdkconfig.bak
